@@ -769,7 +769,64 @@ h1, h2, h3, h4 {
   box-shadow: 0 12px 28px rgba(37, 211, 102, 0.45);
 }
 
-/* Scroll Reveal */
+/* Scroll Reveal & Subtle Animations */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+.hero-content {
+  animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-crest-card {
+  animation: fadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.whatsapp-float {
+  animation: pulseRing 2.8s infinite;
+}
+
+.card .card-icon,
+.why-card .card-icon {
+  transition: transform var(--transition), background-color var(--transition);
+}
+
+.card:hover .card-icon,
+.why-card:hover .card-icon {
+  transform: scale(1.08);
+}
+
+.service-img-wrap {
+  overflow: hidden;
+}
+
+.service-img-wrap img {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-detail:hover .service-img-wrap img {
+  transform: scale(1.04);
+}
+
 .reveal {
   opacity: 0;
   transform: translateY(22px);
