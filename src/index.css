@@ -277,15 +277,84 @@ h1, h2, h3, h4 {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(120deg, rgba(15, 27, 51, 0.92) 0%, rgba(15, 27, 51, 0.78) 55%, rgba(79, 93, 47, 0.65) 100%);
+  background:
+    radial-gradient(circle at 80% 30%, rgba(201, 162, 75, 0.16) 0%, transparent 50%),
+    linear-gradient(125deg, rgba(10, 18, 36, 0.96) 0%, rgba(15, 27, 51, 0.88) 55%, rgba(59, 70, 34, 0.78) 100%);
   z-index: 1;
 }
 
-.hero-content {
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(201, 162, 75, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 162, 75, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-grid {
   position: relative;
   z-index: 2;
-  max-width: 760px;
-  padding: 4rem 0;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 3rem;
+  align-items: center;
+  padding: 4.5rem 0;
+}
+
+.hero-content {
+  max-width: 680px;
+}
+
+.hero-crest-card {
+  background: rgba(15, 27, 51, 0.72);
+  border: 1px solid rgba(201, 162, 75, 0.4);
+  border-radius: 14px;
+  padding: 2.25rem;
+  text-align: center;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.hero-crest-card img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid var(--gold);
+  margin: 0 auto 1.25rem;
+  box-shadow: 0 10px 30px rgba(201, 162, 75, 0.25);
+}
+
+.hero-crest-card h3 {
+  color: var(--gold);
+  font-size: 1.15rem;
+  margin-bottom: 0.4rem;
+}
+
+.hero-crest-card p {
+  font-size: 0.9rem;
+  color: #D2D6DC;
+  margin-bottom: 1.25rem;
+}
+
+.hero-crest-badges {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.hero-crest-badges span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(201, 162, 75, 0.14);
+  color: var(--gold-light);
+  border: 1px solid rgba(201, 162, 75, 0.3);
 }
 
 .hero-badge {
@@ -714,6 +783,13 @@ h1, h2, h3, h4 {
 
 /* Responsive */
 @media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+  .hero-crest-card {
+    display: none;
+  }
   .grid-4, .stats-grid, .footer-grid {
     grid-template-columns: repeat(2, 1fr);
   }

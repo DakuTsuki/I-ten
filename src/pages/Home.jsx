@@ -15,19 +15,32 @@ export default function Home() {
         className="hero"
         style={{ backgroundImage: `url("${SITE_IMAGES.heroBg}")` }}
       >
-        <div className="container hero-content">
-          <div className="hero-badge">Disciplined &bull; Modern &bull; Trusted</div>
-          <h1>Your safety &amp; privacy, our responsibility.</h1>
-          <p>
-            Protecting people, property, and businesses across Nigeria with disciplined personnel, 24/7 command supervision, and modern security technology.
-          </p>
-          <div className="hero-actions">
-            <Link to="/contact" className="btn btn-gold">
-              Request a Quote
-            </Link>
-            <Link to="/services" className="btn btn-outline-light">
-              Our Services
-            </Link>
+        <div className="container hero-grid">
+          <div className="hero-content">
+            <div className="hero-badge">Disciplined &bull; Modern &bull; Trusted</div>
+            <h1>Your safety &amp; privacy, our responsibility.</h1>
+            <p>
+              Protecting people, property, and businesses across Nigeria with disciplined personnel, 24/7 command supervision, and modern security technology.
+            </p>
+            <div className="hero-actions">
+              <Link to="/contact" className="btn btn-gold">
+                Request a Quote
+              </Link>
+              <Link to="/services" className="btn btn-outline-light">
+                Our Services
+              </Link>
+            </div>
+          </div>
+
+          <div className="hero-crest-card">
+            <img src={SITE_IMAGES.logo} alt="i-Ten Guard Services Limited Crest" />
+            <h3>i-Ten Guard Services Ltd.</h3>
+            <p>Your first line of defence, your eyes on the ground, and your partners in peace of mind.</p>
+            <div className="hero-crest-badges">
+              <span>24/7 Command</span>
+              <span>100% Coverage</span>
+              <span>Vetted Officers</span>
+            </div>
           </div>
         </div>
       </section>
